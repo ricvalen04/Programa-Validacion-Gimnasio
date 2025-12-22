@@ -46,7 +46,7 @@ imagen_logo = PhotoImage(file=image_path)
 root.iconphoto(True, imagen_logo)
 
 # Frame cabecera (fijo)
-frame_cabecera = tk.Frame(root, bg="black")
+frame_cabecera = tk.Frame(root, bg="red")
 frame_cabecera.pack(side="top", fill="x")
 
 # Botones para cambiar pantallas
