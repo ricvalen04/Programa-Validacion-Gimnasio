@@ -3,7 +3,7 @@ from datetime import datetime,date
 
 # Conexión a la base de datos
 def crear_base_datos():
-    conn = sqlite3.connect("gym.db")
+    conn = sqlite3.connect("database.db")
     cursor = conn.cursor()
 
     # Crear tabla usuarios
@@ -41,7 +41,7 @@ if __name__ == "__main__":
 # Inserta el usuario nuevo a la base de datos 
 def insertar_usuario(id_usuario, nombre, apellido, nro_celular, fecha_inicio, fecha_fin):
     try:
-        connection = sqlite3.connect("gym.db")
+        connection = sqlite3.connect("database.db")
         cursor = connection.cursor()
         
         cursor.execute("""
@@ -59,7 +59,7 @@ def insertar_usuario(id_usuario, nombre, apellido, nro_celular, fecha_inicio, fe
 # Verificar si el usuario ya existe
 def usuario_existe(id_usuario):
     # Conectar a la base de datos
-    conn = sqlite3.connect('gym.db')
+    conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
     
     # Consulta SQL para verificar si el id_usuario ya existe
@@ -80,7 +80,7 @@ def usuario_existe(id_usuario):
 def buscar_nombre(id_usuario):
     try:
         # Conectar a la base de datos
-        conn = sqlite3.connect('gym.db')
+        conn = sqlite3.connect('database.db')
         cursor = conn.cursor()
 
         # Consulta SQL para encontrar el nombre del usuario
@@ -94,7 +94,7 @@ def buscar_nombre(id_usuario):
 def buscar_apellido(id_usuario):
     try:
         # Conectar a la base de datos
-        conn = sqlite3.connect('gym.db')
+        conn = sqlite3.connect('database.db')
         cursor = conn.cursor()
 
         # Consulta SQL para encontrar el apellido del usuario
@@ -107,7 +107,7 @@ def buscar_apellido(id_usuario):
 # Lista de usuarios en la base de datos
 def listar_usuarios_activos():
     try:
-        connection = sqlite3.connect("gym.db")
+        connection = sqlite3.connect("database.db")
         cursor = connection.cursor()
         fecha_actual = date.today().strftime("%Y-%m-%d")
         cursor.execute("SELECT nombre,apellido,fecha_fin FROM usuarios WHERE fecha_fin >= ? ORDER BY fecha_fin",(fecha_actual,))
@@ -140,7 +140,7 @@ def listar_usuarios_inactivos():
 # Actualizar informacion de usuario
 def actualizar_usuario(id_usuario, nro_celular=None, fecha_fin=None):
     try:
-        connection = sqlite3.connect("gym.db")
+        connection = sqlite3.connect("database.db")
         cursor = connection.cursor()
         
         # Construir consulta dinámica según los datos proporcionados
@@ -173,7 +173,7 @@ def actualizar_usuario(id_usuario, nro_celular=None, fecha_fin=None):
 # Eliminar usuario de la base de datos
 def eliminar_usuario(id_usuario):
     try:
-        connection = sqlite3.connect("gym.db")
+        connection = sqlite3.connect("database.db")
         cursor = connection.cursor()
         
         cursor.execute("DELETE FROM usuarios WHERE id_usuario = ?", (id_usuario,))
@@ -188,7 +188,7 @@ def eliminar_usuario(id_usuario):
 def registrar_acceso(id_usuario):
     try:
         # Conectar a la base de datos
-        connection = sqlite3.connect("gym.db")
+        connection = sqlite3.connect("database.db")
         cursor = connection.cursor()
         
         # Verificar si el usuario existe y obtener su nombre y apellido
@@ -225,7 +225,7 @@ def registrar_acceso(id_usuario):
 # Listar accesos registrados
 def listar_accesos(fecha):
     try:
-        connection = sqlite3.connect("gym.db")
+        connection = sqlite3.connect("database.db")
         cursor = connection.cursor()
 
         cursor.execute("SELECT id_acceso, id_usuario, nombre, apellido, fecha_hora FROM acceso WHERE DATE(fecha_hora) = ?",(fecha,))
@@ -240,7 +240,7 @@ def listar_accesos(fecha):
 # Buscar usuario en la base de datos
 def buscar_usuario(id_usuario):
     try:
-        conn = sqlite3.connect('gym.db')
+        conn = sqlite3.connect('database.db')
         cursor = conn.cursor()
         cursor.execute("SELECT id_usuario,nombre,apellido,nro_celular,fecha_inicio,fecha_fin FROM usuarios WHERE id_usuario = ?", (id_usuario,))
         
@@ -252,7 +252,7 @@ def buscar_usuario(id_usuario):
 # Actualizar fecha fin de usuario
 def actualizar_pago(id_usuario, nueva_fecha_fin):
     try:
-        conn = sqlite3.connect('gym.db')
+        conn = sqlite3.connect('database.db')
         cursor = conn.cursor()
         cursor.execute( "UPDATE usuarios SET fecha_fin = ? WHERE id_usuario = ?", (nueva_fecha_fin, id_usuario))
         conn.commit()
