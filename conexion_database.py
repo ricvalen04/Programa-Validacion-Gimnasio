@@ -123,7 +123,7 @@ def listar_usuarios_activos():
 
 def listar_usuarios_inactivos():
     try:
-        connection = sqlite3.connect("gym.db")
+        connection = sqlite3.connect("database.db")
         cursor = connection.cursor()
         fecha_actual = date.today().strftime("%Y-%m-%d")
         cursor.execute("SELECT nombre,apellido,fecha_fin FROM usuarios WHERE fecha_fin < ?",(fecha_actual,))

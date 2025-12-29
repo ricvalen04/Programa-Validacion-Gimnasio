@@ -1,4 +1,4 @@
-import prueba1
+import conexion_database
 import tkinter as tk
 import subprocess
 from tkinter import PhotoImage, messagebox
@@ -32,7 +32,7 @@ def mostrar_pantalla(frame_contenido):
             label_encabezado.grid(row=0, column=col, sticky="nsew")
 
         # Obtener la lista de alumnos que ingresaron en la fecha indicada
-        alumnos = prueba1.listar_accesos(fecha_seleccionada)  
+        alumnos = conexion_database.listar_accesos(fecha_seleccionada)  
         # Agregar los datos de los alumnos
         for i, alumno in enumerate(alumnos):
             id_acceso, id_usuario, nombre, apellido, fecha_hora = alumno

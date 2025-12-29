@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
-import prueba1  # Importar el módulo donde están las funciones lógicas
+import conexion_database  # Importar el módulo donde están las funciones lógicas
 
 def mostrar_pantalla(frame_contenido):
     """Muestra la pantalla de Registrar Acceso en el frame contenido."""
@@ -12,11 +12,11 @@ def mostrar_pantalla(frame_contenido):
     def verificar_acceso():
         id_usuario = entry_id_usuario.get()
         entry_id_usuario.delete(0, tk.END)
-        if prueba1.usuario_existe(id_usuario):
-            resultado = prueba1.registrar_acceso(id_usuario)
+        if conexion_database.usuario_existe(id_usuario):
+            resultado = conexion_database.registrar_acceso(id_usuario)
             if resultado[0]:
                 label_acceso.config(
-                    text=f"Acceso correcto\nNombre: {prueba1.buscar_nombre(id_usuario)}\nApellido: {prueba1.buscar_apellido(id_usuario)}\nDías restantes: {resultado[1]} días",
+                    text=f"Acceso correcto\nNombre: {conexion_database.buscar_nombre(id_usuario)}\nApellido: {conexion_database.buscar_apellido(id_usuario)}\nDías restantes: {resultado[1]} días",
                     fg="green",
                 )
                 # Eliminar el mensaje después de 30 segundos

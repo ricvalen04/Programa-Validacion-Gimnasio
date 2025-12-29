@@ -5,13 +5,13 @@ import os
 import sys
 
 # Importar módulos
-import registrar_acceso2
-import registrar_alumno2
-import renovar_cuota2
-import lista_alumnos2
-import historial_acceso2
-import prueba1
-import reportes2
+import registrar_acceso
+import registrar_alumno
+import renovar_cuota
+import lista_alumnos
+import historial_acceso
+import conexion_database
+import reportes
 
 # Función para obtener la ruta de recursos
 def resource_path(relative_path):
@@ -28,7 +28,7 @@ def cambiar_pantalla(funcion_cargar_pantalla):
     funcion_cargar_pantalla(frame_principal)
 
 # Crear base de datos si no existe
-prueba1.crear_base_datos()
+conexion_database.crear_base_datos()
 
 # Crear ventana principal
 root = tk.Tk()
@@ -51,11 +51,11 @@ frame_cabecera.pack(side="top", fill="x")
 
 # Botones para cambiar pantallas
 pantallas = [
-    ("REGISTRAR ACCESO", registrar_acceso2.mostrar_pantalla),
-    ("REGISTRAR ALUMNO", registrar_alumno2.mostrar_pantalla),
-    ("RENOVAR ALUMNO", renovar_cuota2.mostrar_pantalla),
-    ("LISTA DE ALUMNOS", lista_alumnos2.mostrar_pantalla),
-    ("HISTORIAL DE ACCESOS", historial_acceso2.mostrar_pantalla)
+    ("REGISTRAR ACCESO", registrar_acceso.mostrar_pantalla),
+    ("REGISTRAR ALUMNO", registrar_alumno.mostrar_pantalla),
+    ("RENOVAR ALUMNO", renovar_cuota.mostrar_pantalla),
+    ("LISTA DE ALUMNOS", lista_alumnos.mostrar_pantalla),
+    ("HISTORIAL DE ACCESOS", historial_acceso.mostrar_pantalla)
 ]
 
 for i, (nombre, funcion) in enumerate(pantallas):
@@ -82,12 +82,12 @@ btn_generar_reportes = tk.Button(frame_cabecera,
                                  fg="white", 
                                  relief="flat", 
                                  cursor="hand2", 
-                                 command=reportes2.generar_reportes)
+                                 command=reportes.generar_reportes)
 btn_generar_reportes.bind("<Enter>", lambda event, b=btn_generar_reportes: b.config(bg="white",fg="black"))
 btn_generar_reportes.bind("<Leave>", lambda event, b=btn_generar_reportes: b.config(bg="black",fg="white"))
 btn_generar_reportes.grid(row=0, column=5, padx=10, pady=10)
 
 # Cargar pantalla inicial
-cambiar_pantalla(registrar_acceso2.mostrar_pantalla)
+cambiar_pantalla(registrar_acceso.mostrar_pantalla)
 
 root.mainloop()

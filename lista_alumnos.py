@@ -1,4 +1,4 @@
-import prueba1
+import conexion_database
 import tkinter as tk
 import subprocess
 from tkinter import PhotoImage
@@ -13,8 +13,8 @@ def mostrar_pantalla(frame_contenido):
     # Función para cargar alumnos en las listas
     def cargar_listas():
         # Obtener alumnos activos e inactivos
-        alumnos_activos = prueba1.listar_usuarios_activos()  # Suponiendo que retorna una lista de tuplas (nombre, apellido, días_restantes)
-        alumnos_inactivos = prueba1.listar_usuarios_inactivos()  # Suponiendo que retorna una lista de tuplas (nombre, apellido, días_inactivos)
+        alumnos_activos = conexion_database.listar_usuarios_activos()  # Suponiendo que retorna una lista de tuplas (nombre, apellido, días_restantes)
+        alumnos_inactivos = conexion_database.listar_usuarios_inactivos()  # Suponiendo que retorna una lista de tuplas (nombre, apellido, días_inactivos)
 
         # Mostrar alumnos activos
         for i, alumno in enumerate(alumnos_activos):

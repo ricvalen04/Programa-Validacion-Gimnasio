@@ -1,5 +1,5 @@
 import tkinter as tk
-import prueba1  
+import conexion_database  
 import subprocess
 from tkinter import messagebox, ttk
 from datetime import date,datetime 
@@ -33,7 +33,7 @@ def mostrar_pantalla(frame_contenido):
             return
         
         # Verificar si el id_usuario ya existe en la base de datos
-        if prueba1.usuario_existe(id_usuario):  # Asumiendo que tienes una función `usuario_existe`
+        if conexion_database.usuario_existe(id_usuario):  # Asumiendo que tienes una función `usuario_existe`
             messagebox.showerror("Error", "El ID de usuario ya está registrado.")
             return
         
@@ -44,11 +44,11 @@ def mostrar_pantalla(frame_contenido):
             monto_abonado = 400000
             
         # Insertar el usuario en la base de datos
-        prueba1.insertar_usuario(id_usuario, nombre, apellido, nro_celular, fecha_inicio, fecha_fin, tipo_plan, metodo_pago, monto_abonado)
+        conexion_database.insertar_usuario(id_usuario, nombre, apellido, nro_celular, fecha_inicio, fecha_fin, tipo_plan, metodo_pago, monto_abonado)
         messagebox.showinfo("Éxito", "Usuario registrado exitosamente.")
 
         # Insertar pago en la base de datos
-        prueba1.actualizar_pago(id_usuario, fecha_inicio, tipo_plan, metodo_pago, monto_abonado)
+        conexion_database.actualizar_pago(id_usuario, fecha_inicio, tipo_plan, metodo_pago, monto_abonado)
         
         entry_id_usuario.delete(0,tk.END)
         entry_nombre.delete(0,tk.END)

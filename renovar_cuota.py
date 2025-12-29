@@ -1,4 +1,4 @@
-import prueba1
+import conexion_database
 import tkinter as tk
 import subprocess
 from tkinter import PhotoImage, messagebox, ttk
@@ -18,8 +18,8 @@ def mostrar_pantalla(frame_contenido):
             messagebox.showwarning("Advertencia", "Por favor, ingrese un número de identificación.")
             return
         
-        # Llama a la función de prueba1 para buscar el usuario
-        usuario = prueba1.buscar_usuario(id_usuario)  
+        # Llama a la función de conexion_database para buscar el usuario
+        usuario = conexion_database.buscar_usuario(id_usuario)  
         if not usuario:
             messagebox.showerror("Error", "Usuario no encontrado.")
             return
@@ -56,7 +56,7 @@ def mostrar_pantalla(frame_contenido):
 
         try:
             # Obtener la fecha actual y la fecha_fin desde la base de datos
-            verificar_fecha = prueba1.buscar_usuario(id_usuario)[5]  # Obtener fecha_fin del usuario
+            verificar_fecha = conexion_database.buscar_usuario(id_usuario)[5]  # Obtener fecha_fin del usuario
             fecha_actual = datetime.today().date()
 
             # Verificar si la fecha_fin ya pasó o sigue activa
@@ -77,10 +77,10 @@ def mostrar_pantalla(frame_contenido):
                 monto_abonado = 400000
 
             # Actualizar la fecha_fin del usuario en la base de datos
-            prueba1.actualizar_usuario(id_usuario, nueva_fecha_fin.strftime("%Y-%m-%d"), tipo_plan, metodo_pago, monto_abonado)
+            conexion_database.actualizar_usuario(id_usuario, nueva_fecha_fin.strftime("%Y-%m-%d"), tipo_plan, metodo_pago, monto_abonado)
             
             # Actualizar informacion de pagos 
-            prueba1.actualizar_pago(id_usuario, fecha_actual.strftime("%Y-%m-%d"), tipo_plan, metodo_pago, monto_abonado)
+            conexion_database.actualizar_pago(id_usuario, fecha_actual.strftime("%Y-%m-%d"), tipo_plan, metodo_pago, monto_abonado)
 
             # Mostrar un mensaje de confirmación
             messagebox.showinfo(
