@@ -33,12 +33,14 @@ conexion_database.crear_base_datos()
 # Crear ventana principal
 root = tk.Tk()
 root.title("Gestión de Gimnasio")
-root.geometry("1800x1000")
+ancho = root.winfo_screenwidth()
+alto = root.winfo_screenheight()
+root.geometry(f"{ancho}x{alto}")
 background_path2 = resource_path("fondo2.png")
 imagen_contenido = Image.open(background_path2)
 img_contenido = ImageTk.PhotoImage(imagen_contenido)
 frame_principal = tk.Label(root, image=img_contenido)
-frame_principal.place(relx=0.5, rely=0.5, anchor="center", width=1800, height=1200)
+frame_principal.place(relx=0.5, rely=0.5, anchor="center", relwidth=1, relheight=1)
 
 # Icono
 image_path = resource_path("download.png")

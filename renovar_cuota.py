@@ -105,8 +105,8 @@ def mostrar_pantalla(frame_contenido):
 
     # Frame principal
     frame_principal = tk.Frame(frame_contenido, bg="white", bd=5, relief="solid")
-    frame_principal.place(relx=0.5,rely=0.5, width=800, height=650,anchor="center")
-
+    frame_principal.place(relx=0.5,rely=0.5, relheight=0.75, relwidth=0.5, anchor="center")
+    
     # Título
     label_titulo = tk.Label(frame_principal, text="Actualización de Pago", font=("Greyspark Sans Stamp", 35), bg="white")
     label_titulo.pack(pady=10)
@@ -148,12 +148,12 @@ def mostrar_pantalla(frame_contenido):
 
     # Sección de actualización de pago
     frame_actualizacion = tk.Frame(frame_principal, bg="white")
-    frame_actualizacion.pack(pady=20)
+    frame_actualizacion.pack(pady=10)
 
     label_meses_renovacion = tk.Label(frame_actualizacion, text="Meses de Renovación:", font=("Greyspark Sans Stamp", 25), bg="white")
     label_meses_renovacion.grid(row=0, column=0, padx=5, pady=5)
 
-    seleccion_meses_renovacion = ttk.Combobox(frame_actualizacion, font=("Greyspark Sans Stamp", 25), values=[1, 3, 6, 12], state="readonly",cursor="hand2")
+    seleccion_meses_renovacion = ttk.Combobox(frame_actualizacion, font=("Greyspark Sans Stamp", 25), values=[1, 3, 6, 12],cursor="hand2")
     seleccion_meses_renovacion.grid(row=0, column=1, padx=5, pady=5)
 
     label_tipo_plan = tk.Label(frame_actualizacion, text="Tipo de Plan:", font=("Greyspark Sans Stamp", 25), bg="white")

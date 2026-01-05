@@ -56,50 +56,51 @@ def mostrar_pantalla(frame_contenido):
         entry_nro_celular.delete(0,tk.END)
 
     # Crear Frame para ingresar los datos
-    frame_datos = tk.Frame(frame_contenido)
-    frame_datos.configure(width=615, height=700, bg="white", bd=5, relief="solid")
-    frame_datos.place(relx=0.5, rely=0.5, anchor="center")
-    frame_datos.grid_propagate(False)
+    frame_datos = tk.Frame(frame_contenido, bg="white", bd=5, relief="solid")
+    frame_datos.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.5, relheight=0.75)
+
+    frame_datos.columnconfigure(0, weight=1)
+    frame_datos.columnconfigure(1, weight=1)
 
     # Crear widgets (entradas, botones, etc.)
-    label_titulo = tk.Label(frame_datos, text="Registrar Alumno", font=("Greyspark Sans Stamp", 35), bg="white")
-    label_titulo.grid(row=0, column=0, columnspan=2, pady=20)  
+    label_titulo = tk.Label(frame_datos, text="Registrar Alumno", font=("Greyspark Sans Stamp", 25), bg="white")
+    label_titulo.grid(row=0, column=0, columnspan=2, pady=10)  
 
-    label_id_usuario = tk.Label(frame_datos, text="Cedula:", font=('Greyspark Sans Stamp',35), bg="white")
+    label_id_usuario = tk.Label(frame_datos, text="Cedula:", font=('Greyspark Sans Stamp',25), bg="white")
     label_id_usuario.grid(row=1, column=0, padx=10, pady=10, sticky="w")
 
-    entry_id_usuario = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',35), relief="solid")
+    entry_id_usuario = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',25), relief="solid")
     entry_id_usuario.grid(row=1, column=1, padx=10, pady=10, sticky="w")
 
-    label_nombre = tk.Label(frame_datos, text="Nombre:", font=('Greyspark Sans Stamp',35), bg="white")
+    label_nombre = tk.Label(frame_datos, text="Nombre:", font=('Greyspark Sans Stamp',25), bg="white")
     label_nombre.grid(row=2,column=0, padx=10, pady=10, sticky="w")
 
-    entry_nombre = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',35), relief="solid")
+    entry_nombre = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',25), relief="solid")
     entry_nombre.grid(row=2,column=1, padx=10, pady=10, sticky="w")
 
-    label_apellido = tk.Label(frame_datos, text="Apellido:", font=('Greyspark Sans Stamp',35), bg="white")
+    label_apellido = tk.Label(frame_datos, text="Apellido:", font=('Greyspark Sans Stamp',25), bg="white")
     label_apellido.grid(row=3,column=0, padx=10, pady=10, sticky="w")
 
-    entry_apellido = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',35), relief="solid")
+    entry_apellido = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',25), relief="solid")
     entry_apellido.grid(row=3,column=1, padx=10, pady=10, sticky="w")
 
-    label_nro_celular = tk.Label(frame_datos, text="Número de celular:", font=('Greyspark Sans Stamp',35), bg="white")
+    label_nro_celular = tk.Label(frame_datos, text="Número de celular:", font=('Greyspark Sans Stamp',25), bg="white")
     label_nro_celular.grid(row=4,column=0, padx=10, pady=10, sticky="w")
 
-    entry_nro_celular = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',35), relief="solid")
+    entry_nro_celular = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',25), relief="solid")
     entry_nro_celular.grid(row=4,column=1, padx=10, pady=10, sticky="w")
 
-    label_fecha_inicio = tk.Label(frame_datos, text="Fecha inicio:", font=('Greyspark Sans Stamp',35), bg="white")
+    label_fecha_inicio = tk.Label(frame_datos, text="Fecha inicio:", font=('Greyspark Sans Stamp',25), bg="white")
     label_fecha_inicio.grid(row=5,column=0, padx=10, pady=10, sticky="w")
 
-    entry_fecha_inicio = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',35), relief="solid")
+    entry_fecha_inicio = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',25), relief="solid")
     entry_fecha_inicio.insert(0,date.today().strftime("%d-%m-%Y"))
     entry_fecha_inicio.grid(row=5,column=1, padx=10, pady=10, sticky="w")
 
-    label_fecha_fin = tk.Label(frame_datos, text="Fecha fin:", font=('Greyspark Sans Stamp',35), bg="white")
+    label_fecha_fin = tk.Label(frame_datos, text="Fecha fin:", font=('Greyspark Sans Stamp',25), bg="white")
     label_fecha_fin.grid(row=6,column=0, padx=10, pady=10, sticky="w")
 
-    entry_fecha_fin = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',35), relief="solid")
+    entry_fecha_fin = tk.Entry(frame_datos, font=('Greyspark Sans Stamp',25), relief="solid")
     entry_fecha_fin.insert(0,(date.today() + relativedelta(months=1)).strftime("%d-%m-%Y"))
     entry_fecha_fin.grid(row=6,column=1, padx=10, pady=10, sticky="w")
 
@@ -116,7 +117,7 @@ def mostrar_pantalla(frame_contenido):
     seleccion_metodo_pago.grid(row=8, column=1, padx=10, pady=10, sticky="w")
 
     # Botón para registrar usuario
-    button_registrar = tk.Button(frame_datos, text="Registrar", command=insertar_usuario, font=('Greyspark Sans Stamp',35), bg="white", cursor="hand2")
+    button_registrar = tk.Button(frame_datos, text="Registrar", command=insertar_usuario, font=('Greyspark Sans Stamp',25), bg="white", cursor="hand2")
     button_registrar.grid(row=9, column=0, columnspan=2, pady=20)
     button_registrar.bind("<Enter>", lambda event, b=button_registrar: b.config(bg="red"))
     button_registrar.bind("<Leave>", lambda event, b=button_registrar: b.config(bg="white"))

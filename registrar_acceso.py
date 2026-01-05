@@ -28,7 +28,7 @@ def mostrar_pantalla(frame_contenido):
 
     # Crear Frame interno para los widgets (dentro de frame_contenido)
     frame_datos = tk.Frame(frame_contenido, bg="white", bd=5, relief="solid")
-    frame_datos.place(relx=0.5, rely=0.5, anchor="center", width=600, height=400)
+    frame_datos.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.5, relheight=0.5)
 
     label_bienvenida = tk.Label(
         frame_datos,
